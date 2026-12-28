@@ -55,6 +55,23 @@ If the installation was successful the game should be installed under `/usr/loca
 
 Pictures of the original script (in Swedish) are included in the repository.
 
+U.R.B.A.N 2.1 for Windows
+-------------------------
+
+U.R.B.A.N 2.1 brings the game to Windows 11, along with the original level editor. This version was built with AI assistance.
+
+The `urban-2.1` folder contains the sources, original game and sound assets, and a native Visual Studio solution with separate projects for the game, editor and tests. The game and editor use MSVC with C++latest. SFML and MikMod are retained; the included setup script downloads and builds the Windows dependencies.
+
+This version adds Xbox controller support, 60 Hz frame pacing and faster framebuffer rendering. It also continues the C++ cleanup with explicit resource ownership and restores enemy death effects that were missing in 2.0.
+
+To build, install Visual Studio with Desktop development with C++, a Windows SDK and CMake, then run these commands in an x64 Native Tools Command Prompt:
+
+    cd urban-2.1
+    powershell -NoProfile -ExecutionPolicy Bypass -File .\setup-dependencies.ps1
+    msbuild Urban.sln /m /p:Configuration=Release /p:Platform=x64
+
+Run `bin\x64\Release\Urban.exe` for the game or `bin\x64\Release\Urban.Editor.exe` for the editor. Configuration, highscores and savegames use `%LOCALAPPDATA%\Urban`; the existing file formats are preserved. See [the Windows build and editor instructions](urban-2.1/README.md) for details. The older version folders are unchanged.
+
 Story
 -----
 

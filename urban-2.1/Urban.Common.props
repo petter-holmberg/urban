@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <VcpkgEnabled>false</VcpkgEnabled>
+    <OutDir>$(MSBuildThisFileDirectory)bin\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(MSBuildThisFileDirectory)obj\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
+    <LocalDebuggerWorkingDirectory>$(OutDir)</LocalDebuggerWorkingDirectory>
+    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
+    <SFMLRoot>$(MSBuildThisFileDirectory)dependencies\SFML-2.6.2\</SFMLRoot>
+    <MikModRoot>$(MSBuildThisFileDirectory)dependencies\mikmod\$(Configuration)\</MikModRoot>
+    <SFMLDebugSuffix Condition="'$(Configuration)'=='Debug'">-d</SFMLDebugSuffix>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <ConformanceMode>true</ConformanceMode>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <PreprocessorDefinitions>WIN32_LEAN_AND_MEAN;NOMINMAX;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)src\include;$(SFMLRoot)include;$(MikModRoot)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary Condition="'$(Configuration)'=='Debug'">MultiThreadedDebugDLL</RuntimeLibrary>
+      <RuntimeLibrary Condition="'$(Configuration)'!='Debug'">MultiThreadedDLL</RuntimeLibrary>
+      <Optimization Condition="'$(Configuration)'=='Debug'">Disabled</Optimization>
+      <Optimization Condition="'$(Configuration)'!='Debug'">MaxSpeed</Optimization>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(SFMLRoot)lib;$(MikModRoot)lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>sfml-graphics$(SFMLDebugSuffix).lib;sfml-window$(SFMLDebugSuffix).lib;sfml-system$(SFMLDebugSuffix).lib;mikmod.lib;shell32.lib;ole32.lib;xinput.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\datfile\datfile.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\engine\icache.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\font\urbfont.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\gfx\flc.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\gfx\ggidrv.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\map\map.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\map\map_io.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\platform\frame_pacer.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\platform\gamepad_input.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\platform\paths.cc" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(UrbanBuildGameSources)' != 'false'">
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\config\config.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\credits\credits.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\ctrls\contrls.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\ctrls\keyb.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\ctrls\gamepad.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\engine\engine.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\engine\game.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\engine\score.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\highscor\highscor.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\intro\intro.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\meny\meny.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\airexp.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\airgren.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\airstrke.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\anim.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\animate.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\arnold.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\barrel.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\bdyparts.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\beam.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\blood.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\bubble.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\bubblmak.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\burning.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\card.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\checkp.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\clugren.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\cluster.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\compscrn.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\crycheck.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\dekor.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\dolph.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\door.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\drgreen.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\einstein.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\elevator.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\elevstat.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\elevwire.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\explode.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\exptile.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\fire.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\fireball.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\floorgun.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\frosen.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\gnistor.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\grenade.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\hs_bulle.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\iceball.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\mine.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\missile.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\object.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\plasma.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\player.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\points.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\powerup.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\rambo.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\rocket.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\science.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\seagal.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\smallexp.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\soldier.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\soldier2.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\soldier3.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\soldier4.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\spy.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\tank.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\tankwhel.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\vaktm.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\objects\water.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\outtro\outtro.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\sound\scache.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\sound\sound.cc" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\include\allegro.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\include\text.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\include\anim.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\include\cheat.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\include\config.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\include\ctrls.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\include\datfile.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\include\death.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\include\editor.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\include\engine.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\include\frame_pacer.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\include\gamepad.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\include\game.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\include\highscor.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\include\icache.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\include\intro.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\include\keyinfo.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\include\map.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\include\menu.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\include\object.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\include\object2.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\include\otypes.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\include\outtro.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\include\paths.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\include\scache.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\include\score.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\include\sort.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\include\sound.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\include\urbfont.h" />
+    <UrbanData Include="$(MSBuildThisFileDirectory)src\data\**\*" />
+  </ItemGroup>
+  <Target Name="CheckUrbanDependencies" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(Platform)'!='x64'" Text="Urban supports the x64 platform." />
+    <Error Condition="!Exists('$(SFMLRoot)lib\sfml-graphics.lib') Or !Exists('$(MikModRoot)lib\mikmod.lib')" Text="Run setup-dependencies.ps1 from an x64 Visual Studio developer command prompt first." />
+  </Target>
+  <Target Name="DeployUrban" AfterTargets="Build">
+    <ItemGroup>
+      <UrbanDll Include="$(SFMLRoot)bin\sfml-graphics$(SFMLDebugSuffix)-2.dll;$(SFMLRoot)bin\sfml-window$(SFMLDebugSuffix)-2.dll;$(SFMLRoot)bin\sfml-system$(SFMLDebugSuffix)-2.dll;$(MikModRoot)bin\libmikmod.dll" />
+      <UrbanLicense Include="$(MSBuildThisFileDirectory)COPYING;$(MSBuildThisFileDirectory)AUTHORS" />
+    </ItemGroup>
+    <Copy SourceFiles="@(UrbanData)" DestinationFiles="@(UrbanData->'$(OutDir)data\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(UrbanDll);@(UrbanLicense)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(SFMLRoot)license.md" DestinationFiles="$(OutDir)SFML-license.md" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(MikModRoot)COPYING.LESSER" DestinationFiles="$(OutDir)MikMod-COPYING.LESSER" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

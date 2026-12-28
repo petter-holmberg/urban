@@ -1,0 +1,33 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{BC8A1FFA-BEE3-4634-8014-F334798102B3}") = "Urban", "Urban.vcxproj", "{F596B520-3A35-4B1A-A3C7-E74330C36644}"
+EndProject
+Project("{BC8A1FFA-BEE3-4634-8014-F334798102B3}") = "Urban.Tests", "Urban.Tests.vcxproj", "{9B0E16C8-A22E-4208-AC42-0B9BA6B39E10}"
+	ProjectSection(ProjectDependencies) = postProject
+		{F596B520-3A35-4B1A-A3C7-E74330C36644} = {F596B520-3A35-4B1A-A3C7-E74330C36644}
+	EndProjectSection
+EndProject
+Project("{BC8A1FFA-BEE3-4634-8014-F334798102B3}") = "Urban.Editor", "Urban.Editor.vcxproj", "{B8657618-E35C-4518-9578-C1C6251FB503}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B8657618-E35C-4518-9578-C1C6251FB503}.Debug|x64.ActiveCfg = Debug|x64
+		{B8657618-E35C-4518-9578-C1C6251FB503}.Debug|x64.Build.0 = Debug|x64
+		{B8657618-E35C-4518-9578-C1C6251FB503}.Release|x64.ActiveCfg = Release|x64
+		{B8657618-E35C-4518-9578-C1C6251FB503}.Release|x64.Build.0 = Release|x64
+		{F596B520-3A35-4B1A-A3C7-E74330C36644}.Debug|x64.ActiveCfg = Debug|x64
+		{F596B520-3A35-4B1A-A3C7-E74330C36644}.Debug|x64.Build.0 = Debug|x64
+		{F596B520-3A35-4B1A-A3C7-E74330C36644}.Release|x64.ActiveCfg = Release|x64
+		{F596B520-3A35-4B1A-A3C7-E74330C36644}.Release|x64.Build.0 = Release|x64
+		{9B0E16C8-A22E-4208-AC42-0B9BA6B39E10}.Debug|x64.ActiveCfg = Debug|x64
+		{9B0E16C8-A22E-4208-AC42-0B9BA6B39E10}.Debug|x64.Build.0 = Debug|x64
+		{9B0E16C8-A22E-4208-AC42-0B9BA6B39E10}.Release|x64.ActiveCfg = Release|x64
+		{9B0E16C8-A22E-4208-AC42-0B9BA6B39E10}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+EndGlobal
